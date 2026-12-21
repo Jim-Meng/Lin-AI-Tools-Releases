@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" fill="none">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7ad8f2"/><stop offset=".43" stop-color="#6e9ef5"/><stop offset="1" stop-color="#9081df"/>
+    </linearGradient>
+    <linearGradient id="middle" x1=".2" y1="0" x2=".7" y2="1">
+      <stop stop-color="#e1f6ff"/><stop offset=".51" stop-color="#abbeff"/><stop offset="1" stop-color="#9381ed"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2=".82" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".46" stop-color="#f3f7ff" stop-opacity=".97"/>
+      <stop offset=".78" stop-color="#dce7ff"/><stop offset="1" stop-color="#d2d2ff"/>
+    </linearGradient>
+    <linearGradient id="bevel" x1=".05" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fdfdff"/><stop offset=".5" stop-color="#d6ebfe"/><stop offset="1" stop-color="#9cacee"/>
+    </linearGradient>
+    <linearGradient id="avatar" x1=".2" y1="0" x2=".68" y2="1">
+      <stop stop-color="#8cbfff"/><stop offset=".55" stop-color="#727fee"/><stop offset="1" stop-color="#6256c5"/>
+    </linearGradient>
+    <linearGradient id="badge" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#8abfff"/><stop offset=".38" stop-color="#5973ef"/><stop offset="1" stop-color="#5146bd"/>
+    </linearGradient>
+    <linearGradient id="lines">
+      <stop stop-color="#8faae8"/><stop offset="1" stop-color="#abaee7"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="230%">
+      <feDropShadow dx="2" dy="14" stdDeviation="12" flood-color="#354ba7" flood-opacity=".21"/>
+    </filter>
+    <filter id="lift" x="-60%" y="-60%" width="220%" height="240%">
+      <feDropShadow dx="1" dy="5" stdDeviation="5" flood-color="#334697" flood-opacity=".24"/>
+    </filter>
+    <path id="star" d="M0-14C2-3 3-2 13 0 3 2 2 3 0 14-2 3-3 2-13 0-3-2-2-3 0-14Z"/>
+  </defs>
+  <g transform="rotate(-22 202 171)" stroke="#8c99da" stroke-opacity=".31">
+    <ellipse cx="202" cy="171" rx="187" ry="105"/>
+    <ellipse cx="202" cy="171" rx="199" ry="115" stroke-dasharray="2 6"/>
+  </g>
+  <g transform="translate(127 41) rotate(12)" filter="url(#shadow)">
+    <rect width="211" height="143" rx="22" fill="url(#back)" stroke="#eff9ff" stroke-width="2"/>
+    <rect x="18" y="15" width="39" height="6" rx="3" fill="#fff" opacity=".52"/>
+  </g>
+  <g transform="translate(91 78) rotate(3)" filter="url(#lift)">
+    <rect width="221" height="149" rx="23" fill="url(#middle)" stroke="#fff" stroke-opacity=".88" stroke-width="2"/>
+  </g>
+  <g transform="translate(55 119) rotate(-8)" filter="url(#shadow)">
+    <rect y="4" width="235" height="151" rx="22" fill="url(#bevel)"/>
+    <rect width="235" height="151" rx="22" fill="url(#front)" stroke="white" stroke-width="2"/>
+    <path d="M0 120V22Q0 0 22 0H178L70 151H22Q0 151 0 129Z" fill="white" opacity=".26"/>
+    <g transform="translate(54 60)">
+      <circle r="34" fill="url(#avatar)" stroke="#fff" stroke-width="2"/>
+      <circle cy="-6" r="10" fill="white"/>
+      <path d="M-19 17C-18 0 18 0 19 17Q0 31-19 17" fill="white"/>
+    </g>
+    <rect x="104" y="46" width="88" height="9" rx="4.5" fill="url(#lines)"/>
+    <rect x="104" y="66" width="64" height="7" rx="3.5" fill="url(#lines)" opacity=".52"/>
+    <path d="M25 111H208" stroke="#748dd1" stroke-opacity=".25"/>
+    <g fill="#8da3dd" opacity=".7">
+      <circle cx="31" cy="129" r="3"/><circle cx="43" cy="129" r="3"/>
+      <circle cx="55" cy="129" r="3"/><circle cx="67" cy="129" r="3"/>
+    </g>
+  </g>
+  <g transform="translate(284 226)" filter="url(#lift)">
+    <circle cy="3" r="36" fill="#453fbb"/>
+    <circle r="36" fill="url(#badge)" stroke="#ecf5ff" stroke-width="3"/>
+    <path d="M0-14V14M-14 0H14" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <use href="#star" transform="translate(72 75) scale(.86)" fill="#80a2ec"/>
+  <use href="#star" transform="translate(346 171) scale(.6)" fill="#9682dc"/>
+  <use href="#star" transform="translate(237 283) scale(.56)" fill="#fff"/>
+  <circle cx="328" cy="60" r="4" fill="#b6a8ff"/><circle cx="47" cy="232" r="4" fill="#83bcf3"/>
+</svg>

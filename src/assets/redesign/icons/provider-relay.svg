@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Lin AI Tools Soft-Color Icon: Provider Node Badge -->
+  <rect x="3.5" y="4" width="17" height="16" rx="5" fill="#6c63ca" fill-opacity="0.15" stroke="#6c63ca" stroke-width="2"/>
+    <circle cx="9" cy="10" r="1.6" fill="#8474d1"/>
+    <circle cx="15" cy="10" r="1.6" fill="#5367cf"/>
+    <path d="M9 14.5c1.2 1.2 4.8 1.2 6 0" stroke="#6c63ca" stroke-width="2"/>
+</svg>

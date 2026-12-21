@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Lin AI Tools Soft-Color Icon: Tab: Layout Window -->
+  <rect x="3.5" y="4" width="17" height="16" rx="4" fill="#6c63ca" fill-opacity="0.15" stroke="#6c63ca" stroke-width="2"/>
+    <path d="M3.5 9.5h17" stroke="#6c63ca" stroke-width="1.9"/>
+    <circle cx="7" cy="6.8" r="1" fill="#8474d1"/>
+    <circle cx="10" cy="6.8" r="1" fill="#5593d7"/>
+    <circle cx="13" cy="6.8" r="1" fill="#6682dd"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="1024" height="1024" fill="none">
+  <defs>
+    <linearGradient id="tile" x1=".1" y1="0" x2=".87" y2="1">
+      <stop stop-color="#638cf2"/><stop offset=".55" stop-color="#4b58cc"/><stop offset="1" stop-color="#483d9f"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="1" x2=".96" y2=".18">
+      <stop stop-color="#a3b7fa"/><stop offset=".6" stop-color="#dbe5ff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1=".52" y1="0" x2=".42" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#d7eeff"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="33" fill="url(#tile)" stroke="#8799ec" stroke-width="1.5"/>
+  <path d="M4 79V36Q4 4 36 4H107C61 9 40 72 4 79Z" fill="#c2edff" opacity=".13"/>
+  <path d="M27 98H79C89 98 96 90 99 78H47Z" fill="url(#fold)"/>
+  <path d="M27 98L41 43Q45 28 61 28H67L54 79Q50 98 27 98Z" fill="url(#stroke)"/>
+  <path d="M87 27Q89 46 106 48Q89 50 87 68Q85 50 68 48Q85 46 87 27Z" fill="#f2fbff"/>
+</svg>

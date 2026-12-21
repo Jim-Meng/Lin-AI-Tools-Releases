@@ -1,0 +1,191 @@
+.main-content.antigravity-overview:has(> .account-page-header) {
+  --overview-gap: 12px;
+  gap: var(--overview-gap);
+}
+
+.antigravity-overview:has(> .account-page-header) .account-overview-toolbar:has(+ .antigravity-overview-settings) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  border-bottom-color: var(--border-light);
+}
+
+.antigravity-overview:has(> .account-page-header) .account-overview-toolbar + .antigravity-overview-settings {
+  margin-block-start: calc(-1 * var(--overview-gap));
+  border-top: 0;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: 10px 12px 12px;
+}
+
+.antigravity-overview:has(> .account-page-header) .antigravity-overview-settings {
+  container: ag-settings / inline-size;
+}
+
+.antigravity-overview:has(> .account-page-header) .antigravity-common-settings-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) fit-content(26%) auto;
+}
+
+.antigravity-overview:has(> .account-page-header) .antigravity-common-setting {
+  max-width: none;
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .antigravity-overview:has(> .account-page-header) .antigravity-common-settings-controls {
+    gap: 8px;
+  }
+}
+
+@container ag-settings (max-width: 720px) {
+  .antigravity-overview:has(> .account-page-header) .antigravity-common-settings-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container ag-settings (max-width: 320px) {
+  .antigravity-overview:has(> .account-page-header) .antigravity-common-settings-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Short and weekly windows share a model label and a common meter baseline. */
+.ag-quota-family {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 54px repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 14px;
+  padding-block: 9px;
+  border-top: 1px solid var(--border-light);
+}
+
+.ag-quota-family-name {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ag-quota-family-name::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: center / contain no-repeat;
+}
+
+.ag-quota-family-name[data-family="Gemini"]::before {
+  background-image: url("../../assets/icons/gemini-app.png");
+}
+
+.ag-quota-family-name[data-family="Claude"]::before {
+  background-image: url("../../assets/icons/claude.png");
+}
+
+.ag-quota-family .ag-quota-cell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 5px 4px;
+  background: transparent;
+  padding: 0;
+}
+
+.ag-quota-family .ag-quota-cell-meter {
+  display: contents;
+}
+
+[data-account-card="modern"] .antigravity-card-quota .quota-empty {
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ag-quota-family .ag-quota-cell-pct {
+  grid-area: 1 / 2;
+  min-inline-size: 0;
+  font-size: 14px;
+}
+
+.ag-quota-family .ag-quota-bar-track,
+.ag-quota-family .ag-quota-cell-footer {
+  grid-column: 1 / -1;
+}
+
+.ag-quota-family .ag-quota-bar-track {
+  height: 5px;
+}
+
+[data-account-card="modern"] .antigravity-card-quota .ag-quota-cell-reset {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .antigravity-overview:has(> .account-page-header) .ag-quota-bar-fill {
+    transition: none;
+  }
+}
+
+/* Keep the Antigravity palette local, including its portalled dialogs. */
+:is(.ag-surface, .ag-client-glyph, .antigravity-launch-dialog, .antigravity-cli-install-modal, .qs-modal--antigravity) {
+  --ag-blue: #336fd4;
+  --ag-gold: #c48009;
+  --ag-red: #df5149;
+}
+[data-theme="dark"] :is(.ag-surface, .ag-client-glyph, .antigravity-launch-dialog, .antigravity-cli-install-modal, .qs-modal--antigravity) {
+  --ag-blue: #83b4ff;
+  --ag-gold: #ffc657;
+  --ag-red: #ff8580;
+}
+.ag-surface .filter-tab[data-antigravity-tab] { gap: 7px; letter-spacing: 0; }
+.ag-surface .filter-tab[data-antigravity-tab] .tab-icon {
+  width: 19px; height: 19px; flex: none; stroke-width: 2.2; color: var(--ag-blue);
+}
+.ag-surface .filter-tab[data-antigravity-tab] .lucide-bell-ring { color: var(--ag-gold); }
+.ag-surface .lucide-users-round circle,
+.ag-surface .lucide-panels-top-left path:first-of-type,
+.ag-surface .lucide-chart-no-axes-combined path:nth-child(3),
+.ag-surface .lucide-bell-ring path:nth-child(2),
+.ag-surface .lucide-bell-ring path:last-child,
+.ag-surface .lucide-gauge path:first-child,
+.ag-surface .lucide-notebook-pen path:last-child,
+.ag-client-glyph path:first-child { stroke: var(--ag-red); }
+.ag-surface .lucide-users-round path:last-child,
+.ag-surface .lucide-panels-top-left path:last-child,
+.ag-surface .lucide-chart-no-axes-combined path:nth-child(2),
+.ag-surface .lucide-badge-check path:last-child,
+.ag-surface .lucide-history path:last-child,
+.ag-surface .lucide-file-output path:last-child,
+.ag-surface .lucide-tags path:nth-child(2),
+.ag-client-glyph path:nth-child(2) { stroke: var(--ag-gold); }
+.ag-client-glyph, .ag-surface .linaitools-group h3 svg,
+.ag-surface :is(.ag-token-summary__leading, .ag-token-summary__actions, .ag-token-usage__intro-actions, .view-switcher, .ag-account-proxy-btn, .toolbar, .antigravity-card-actions, .action-btn) .lucide,
+:is(.qs-modal--antigravity, .antigravity-cli-install-modal, .antigravity-launch-dialog, .antigravity-settings) .btn-secondary .lucide {
+  color: var(--ag-blue);
+  stroke-width: 2.15;
+}
+.ag-surface :is(.toolbar, .antigravity-card-actions, .action-btn, .ag-token-usage-panel) :is(.lucide-folder-kanban, .lucide-folder-open, .lucide-tags, .lucide-pencil, .lucide-eye-off, .lucide-zap, .lucide-calendar) { color: var(--ag-gold); }
+.ag-surface :is(.toolbar, .antigravity-card-actions, .action-btn) :is(.lucide-trash-2, .lucide-circle-stop, .lucide-triangle-alert, .text-danger) { color: var(--ag-red); }
+.ag-surface .antigravity-card-actions .text-success { color: var(--success); }
+.ag-surface .antigravity-card-actions { width: 100%; justify-content: space-between; gap: 5px; }
+.ag-surface .antigravity-card-actions .card-action-btn .lucide,
+.ag-surface .toolbar .icon-only .lucide { width: 17px; height: 17px; flex-shrink: 0; }
+.ag-surface .usage-editorial-segmented__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.ag-surface .toolbar .btn-primary .lucide,
+.ag-surface .btn-primary .lucide > *,
+.ag-surface .antigravity-card-actions :is(.success, .danger, .is-danger, .is-success):hover:not(:disabled) .lucide {
+  color: inherit; stroke: currentColor;
+}
+.ag-surface .antigravity-common-setting-label > .lucide {
+  display: inline-block; vertical-align: -2px; color: var(--ag-blue); flex-shrink: 0; margin-inline-end: 4px;
+}
+.ag-surface .antigravity-desktop-setting-label-with-badge > .lucide { margin-inline-end: 0; }
+@media (max-width: 1100px) {
+  .ag-surface .page-tabs-row-with-leading { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+  .ag-surface .page-tabs-row-with-leading .page-tabs { max-width: 100%; overflow-x: auto; }
+  .ag-surface .filter-tab[data-antigravity-tab] { gap: 5px; padding-inline: 10px; }
+}

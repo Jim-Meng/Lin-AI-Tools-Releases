@@ -1,0 +1,265 @@
+.toolbar.account-overview-toolbar {
+  --account-control-size: 36px;
+  --account-search-basis: 148px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.account-overview-toolbar > :is(.toolbar-left, .toolbar-right),
+.account-overview-toolbar .account-toolbar-actions {
+  display: contents;
+}
+
+.account-overview-toolbar > .toolbar-left > .search-box {
+  width: 0;
+  min-width: min(100%, var(--account-search-basis));
+  max-width: none;
+  flex: 1 1 var(--account-search-basis);
+}
+
+.account-overview-toolbar > .toolbar-right > :first-child {
+  margin-inline-start: auto;
+}
+
+.account-overview-toolbar .search-box > input {
+  height: var(--account-control-size);
+  text-overflow: ellipsis;
+}
+
+.account-overview-toolbar :is(.view-switcher, .tag-filter) {
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.account-overview-toolbar .view-switcher {
+  margin: 0;
+  height: var(--account-control-size);
+  background: var(--bg-tertiary);
+  box-shadow: none;
+}
+
+.account-overview-toolbar :is(.tag-filter-btn, .sort-direction-btn, .btn, .single-select-dropdown-trigger) > svg,
+.account-selection-toolbar .btn > svg {
+  flex-shrink: 0;
+}
+
+.toolbar.account-overview-toolbar :is(.tag-filter-btn, .sort-direction-btn, .btn.btn-secondary, .single-select-dropdown-trigger),
+.account-selection-toolbar .btn.btn-secondary,
+.account-overview-recycle.btn.btn-secondary {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+
+.toolbar.account-overview-toolbar :is(.tag-filter-btn, .sort-direction-btn, .btn.btn-secondary, .single-select-dropdown-trigger):hover:not(:disabled),
+.account-selection-toolbar .btn.btn-secondary:hover:not(:disabled),
+.account-overview-recycle.btn.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.toolbar.account-overview-toolbar :is(.tag-filter-btn.active, .btn.btn-secondary.active, .btn.btn-filter-active, .single-select-dropdown-trigger.is-open),
+.toolbar.account-overview-toolbar .btn.responsive-disclosure-trigger[aria-expanded='true'] {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.toolbar.account-overview-toolbar :is(.tag-filter-btn, .sort-direction-btn, .btn, .single-select-dropdown-trigger, .t3code-runtime-pill),
+.account-selection-toolbar .btn,
+.account-overview-recycle.btn {
+  height: var(--account-control-size, 36px);
+  min-height: var(--account-control-size, 36px);
+  max-width: 100%;
+}
+
+.account-overview-toolbar :is(.tag-filter-btn, .responsive-disclosure-trigger) > span,
+.account-selection-toolbar .btn > span,
+.account-overview-recycle > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-overview-toolbar :is(.tag-filter-btn, .sort-direction-btn) {
+  appearance: none;
+}
+
+.account-overview-toolbar .tag-filter-btn {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.account-overview-toolbar .tag-filter-btn.single-filter-btn {
+  max-width: min(11rem, 100%);
+}
+
+.toolbar.account-overview-toolbar :is(.btn.icon-only, .sort-direction-btn) {
+  width: var(--account-control-size);
+  margin-inline: 0;
+}
+
+.account-overview-toolbar .account-toolbar-action {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.account-overview-toolbar .account-toolbar-more {
+  display: inline-flex;
+  position: relative;
+}
+
+.account-overview-toolbar .account-toolbar-more {
+  margin-inline-start: auto;
+}
+
+.account-overview-toolbar .account-toolbar-more[data-visible='false'] {
+  position: absolute;
+  inset-inline-end: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.account-overview-toolbar .account-toolbar-more > .responsive-disclosure-trigger {
+  display: inline-flex;
+}
+
+.account-overview-toolbar .account-toolbar-more > .responsive-disclosure-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  overflow: auto;
+  margin: 0;
+  backdrop-filter: none;
+}
+
+.account-overview-toolbar .account-toolbar-more > .responsive-disclosure-panel {
+  min-width: min(11rem, calc(100vw - 24px));
+}
+
+.account-overview-toolbar .account-toolbar-more > .responsive-disclosure-panel[data-open='false'] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.account-overview-toolbar .account-toolbar-more .account-toolbar-action:has(> .btn.icon-only[title], > .quick-settings-wrapper > .btn.icon-only[title]) {
+  width: auto;
+}
+
+.account-overview-toolbar .account-toolbar-more .account-toolbar-action :where(.quick-settings-wrapper) {
+  width: 100%;
+}
+
+.toolbar.account-overview-toolbar .account-toolbar-more .account-toolbar-action > .btn.icon-only[title],
+.toolbar.account-overview-toolbar .account-toolbar-more .account-toolbar-action > .quick-settings-wrapper > .btn.icon-only[title] {
+  width: 100%;
+  padding-inline: 8px;
+  justify-content: flex-start;
+}
+
+.toolbar.account-overview-toolbar .account-toolbar-more .account-toolbar-action > .btn.icon-only[title]::after,
+.toolbar.account-overview-toolbar .account-toolbar-more .account-toolbar-action > .quick-settings-wrapper > .btn.icon-only[title]::after {
+  content: attr(title);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-selection-toolbar :is(.codex-overview-selection-actions, .codex-overview-selection-left) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Keep both toolbar rows measurable for the overflow menus. */
+.linaitools-controls {
+  min-width: 0;
+}
+.linaitools-shell .linaitools-controls > .toolbar.account-overview-toolbar {
+  --account-control-size: 36px;
+  --account-search-basis: 214px;
+  margin: 0; padding: 0; gap: 9px; background: transparent; border: 0; box-shadow: none; backdrop-filter: none;
+}
+.linaitools-controls .account-overview-toolbar > .toolbar-left {
+  --bg-tertiary: var(--bg-card);
+  --bg-input: var(--bg-card);
+}
+.linaitools-controls .toolbar.account-overview-toolbar .view-switcher {
+  background: var(--bg-card); border: 1px solid var(--border);
+}
+.linaitools-controls .account-overview-toolbar .view-btn.active {
+  background: var(--primary-light); color: var(--text-info); box-shadow: none;
+}
+.linaitools-controls .account-overview-toolbar .search-box input {
+  background: var(--bg-card); font-size: 13px;
+}
+.linaitools-controls .toolbar-left :is(.tag-filter-btn, .sort-direction-btn):not(.active) {
+  font-weight: 500;
+}
+.linaitools-controls .toolbar-left .sort-direction-btn { border-radius: 9px; }
+.linaitools-controls .account-overview-toolbar .view-switcher { height: var(--account-control-size); }
+.linaitools-controls .account-overview-toolbar > .toolbar-left > .search-box { max-width: 330px; }
+.linaitools-controls .account-overview-toolbar .view-btn { height: 100%; min-width: 36px; }
+.linaitools-controls .account-overview-toolbar .view-btn svg { width: 17px; height: 17px; }
+.linaitools-controls > .toolbar.account-overview-toolbar :is(.search-box input, .tag-filter-btn, .view-switcher, .single-select-dropdown-trigger, .btn) { border-radius: 10px; }
+.linaitools-controls .toolbar-right .btn.icon-only > svg {
+  width: calc(var(--account-control-size) * .5625); height: calc(var(--account-control-size) * .5625);
+}
+.linaitools-controls .toolbar-right .btn.icon-only { padding: 0; }
+.linaitools-controls .toolbar-right .btn.btn-secondary.icon-only:not(:hover, .active, .btn-filter-active, [aria-expanded="true"]) {
+  background: transparent; border-color: transparent;
+}
+.linaitools-controls .toolbar-right .account-toolbar-more .account-toolbar-action { --account-control-size: 40px; }
+.linaitools-controls > .toolbar.account-overview-toolbar .linaitools-add-account {
+  height: 36px; padding: 0 13px; margin-inline-start: auto;
+  color: white; gap: 5px; font-size: 13px; font-weight: 600; white-space: nowrap;
+  border-radius: 9px; box-shadow: var(--shadow-sm);
+}
+.linaitools-controls .linaitools-add-account > svg { width: 18px; height: 18px; stroke-width: 2.5; }
+.linaitools-shell .linaitools-controls > .account-selection-toolbar.codex-overview-selection-bar {
+  --account-control-size: 28px; padding: 8px 14px; min-width: 0; margin: 12px 0 0; gap: 10px;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; box-shadow: none;
+}
+.linaitools-controls .codex-overview-selection-actions { gap: 6px; }
+.linaitools-controls .codex-overview-selection-actions .btn {
+  min-height: var(--account-control-size); font-size: 12px; gap: 3px; padding: 0 6px; font-weight: 600; border-radius: 7px;
+}
+.linaitools-controls .codex-overview-selection-actions .btn.btn-secondary { background: var(--bg-card); }
+.linaitools-controls .codex-overview-selection-actions .btn.icon-only { width: var(--account-control-size); padding: 0; }
+.linaitools-controls .codex-overview-selection-actions .btn > svg { width: 13px; height: 13px; }
+.linaitools-controls .codex-overview-select-all { font-size: 13px; color: var(--text-secondary); }
+.linaitools-controls .codex-overview-select-all input[type="checkbox"] { width: 15px; height: 15px; }
+@media (max-width: 1580px) {
+  .linaitools-shell .linaitools-controls > .toolbar.account-overview-toolbar {
+    --account-search-basis: 196px;
+  }
+  .linaitools-controls .account-overview-toolbar > .toolbar-left > .search-box { max-width: 245px; }
+}
+@media (max-width: 1320px), (max-height: 700px) {
+  .linaitools-shell .linaitools-controls > .toolbar.account-overview-toolbar {
+    --account-search-basis: 187px; gap: 8px;
+  }
+  .linaitools-controls .account-overview-toolbar .view-btn { min-width: 28px; }
+}
+@media (max-width: 1180px) {
+  .linaitools-controls .account-overview-toolbar > .toolbar-left {
+    display: flex; flex: 0 0 100%; min-width: 0; flex-wrap: wrap; gap: inherit;
+  }
+  .linaitools-controls .account-overview-toolbar > .toolbar-left > .search-box { max-width: 280px; }
+  .linaitools-controls .account-overview-toolbar .view-switcher { margin-inline-start: auto; }
+}
+@media (max-width: 650px) {
+  .linaitools-controls .linaitools-add-account > span { display: none; }
+}
