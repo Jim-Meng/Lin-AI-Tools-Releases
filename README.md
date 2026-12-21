@@ -33,6 +33,12 @@ Lin AI Tools 使用独立的应用标识、命令行和数据目录。正式版�
 
 Windows x64 发布会复用 `main` 上的依赖缓存。Rust 依赖或构建配置变动后，`Windows release cache` 会自动检查缓存，完全匹配时跳过编译。更换工具链或缓存过期时，也可在 Actions 中选择 `main` 手动运行此工作流。它不读取签名密钥，也不发布软件。缓存缺失时，正式发布仍会正常编译和签名。
 
+### 自动跟进上游更新
+
+`Track upstream updates` 工作流每小时比较上游正式版与 `.github/upstream-sync.json` 记录的版本，全程使用 GitHub Actions 和 Git，不调用 AI 服务。可自动合并且通过测试的低风险样式和翻译改动会触发新版发布。功能代码、登录授权、账号数据、依赖或本项目专属商城和界面改动会创建 GitHub Issue 并提示维护者检查。当前仍未发布的上游提交会等到正式版发布后再跟进。
+
+在手动完成上游同步时，将 `.github/upstream-sync.json` 的 `tag` 和 `commit` 更新为实际吸收的上游正式版与完整提交哈希。自动流程不覆盖已发布版本、不修改上游仓库，且保留本项目独立签名和更新渠道。
+
 ## 许可
 
 Lin AI Tools 是独立项目，与 OpenAI 无隶属关系。

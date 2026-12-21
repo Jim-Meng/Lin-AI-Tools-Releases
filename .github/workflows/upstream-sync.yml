@@ -1,0 +1,124 @@
+name: Track upstream updates
+
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'Jim-Meng/Lin-AI-Tools-Releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      status: ${{ steps.plan.outputs.status }}
+      tag: ${{ steps.plan.outputs.tag }}
+      base: ${{ steps.plan.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check upstream without a model
+        id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SYNC_OUT_DIR: ${{ runner.temp }}/upstream-sync
+        run: node scripts/release/upstream-sync.cjs
+      - name: Install dependencies only for a safe candidate
+        if: steps.plan.outputs.status == 'ready'
+        run: npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+      - name: Validate candidate
+        if: steps.plan.outputs.status == 'ready'
+        run: |
+          npm run typecheck
+          npm test
+          npm run test:release
+          git diff --exit-code
+      - name: Save sync plan
+        if: always() && steps.plan.outputs.status != '' && steps.plan.outputs.status != 'no_update' && steps.plan.outputs.status != 'defer'
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-sync-plan
+          path: ${{ runner.temp }}/upstream-sync/
+          retention-days: 3
+
+  apply:
+    needs: check
+    if: needs.check.result == 'success' && (needs.check.outputs.status == 'ready' || needs.check.outputs.status == 'record' || needs.check.outputs.status == 'dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.check.outputs.base }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: upstream-sync-plan
+          path: ${{ runner.temp }}/upstream-sync
+      - name: Apply verified patch and start release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/release/apply-upstream-sync.cjs "$RUNNER_TEMP/upstream-sync"
+
+  notify:
+    needs: [check, apply]
+    if: always() && (needs.check.outputs.status == 'review' || needs.check.result == 'failure' || needs.apply.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: upstream-sync-plan
+          path: ${{ runner.temp }}/upstream-sync
+      - name: Notify only once per upstream version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPSTREAM_TAG: ${{ needs.check.outputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          plan="$RUNNER_TEMP/upstream-sync/plan.json"
+          tag="${UPSTREAM_TAG:-unknown}"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then tag=unknown; fi
+          title="上游同步待处理：$tag"
+          if [[ -f "$plan" ]] && jq -e '.releaseIssue != null' "$plan" >/dev/null; then
+            title="自动构建待处理：$(jq -r .releaseIssue "$plan")"
+          fi
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 1000 --json title)"
+          if jq -e --arg title "$title" 'any(.[]; .title == $title)' <<< "$existing" >/dev/null; then
+            echo "Existing notification for this version."
+            exit 0
+          fi
+          {
+            echo '@Jim-Meng 检测到需要处理的上游变更或构建问题。'
+            echo
+            if [[ -f "$plan" ]]; then
+              jq -r '"- 原项目版本：" + .tag, "- 上游差异：" + .compare, "- 原因：" + (.reason // "自动测试或发布步骤未成功"), "- 改动文件数：" + ((.changedFiles // 0)|tostring), "", "需检查的文件（最多 20 个）：", ((.review // [])[0:20][] | "- `" + (gsub("[\r\n`@]"; "_")) + "`")' "$plan"
+            fi
+            echo
+            echo "构建日志：https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > "$RUNNER_TEMP/upstream-issue.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/upstream-issue.md"
