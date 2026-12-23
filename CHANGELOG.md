@@ -1,5 +1,11 @@
 # Lin AI Tools changelog
 
+## [1.0.16] - 2026-12-23
+
+- Improve Antigravity Google authorization using the official agy CLI, code confirmation, token renewal, quota refresh and account switching.
+- Restore Google account configuration and restart the desktop client when switching away from an API provider.
+- Fix the Windows background authorization worker, Antigravity pagination and macOS Universal DMG detach retries.
+
 ## [1.0.14] - 2026-12-21
 
 - Publish the Lin AI Tools source and enable automated signed Windows x64 and macOS Universal releases with the existing update channel.

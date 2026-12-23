@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type MouseEvent } from 'react';
-import { ArrowUpRight, Check, Copy, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Gift, ShoppingBag, Sparkles } from 'lucide-react';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { writeText } from '@tauri-apps/plugin-clipboard-manager';
 import { useTranslation } from 'react-i18next';
@@ -37,19 +37,24 @@ function ShopPromotion() {
 
   return (
     <div className="lin-shop lin-shop--promotion">
-      <span className="lin-shop-promotion-icon"><ShoppingBag size={23} strokeWidth={1.8} aria-hidden="true" /></span>
+      <span className="lin-shop-promotion-ticket" aria-label={`¥5 · ${t('settings.general.shopCoupon')}`}>
+        <Sparkles className="lin-shop-ticket-sparkle" size={17} aria-hidden="true" />
+        <Gift size={21} strokeWidth={1.8} aria-hidden="true" />
+        <strong>¥5</strong>
+        <span>{t('settings.general.shopCoupon')}</span>
+      </span>
       <span className="lin-shop-promotion-copy">
         <span className="lin-shop-promotion-heading">
           <strong>{t('settings.general.shopLink', 'Lin AI 商城')}</strong>
-          <span className="lin-shop-promotion-offer">{t('settings.general.shopCoupon')}</span>
-          <button type="button" className="lin-shop-promotion-contact" data-copy-status={copyStatus}
-            title={`${copyLabel} · ${group}`} onClick={() => void copyGroup()}>
-            <span>{group}</span>
-            {copyStatus === 'copied' ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-            <span className="lin-shop-copy-status" aria-live="polite">{copyLabel}</span>
-          </button>
+          <Sparkles size={17} className="lin-shop-heading-sparkle" aria-hidden="true" />
         </span>
         <span className="lin-shop-promotion-business">{t('settings.general.shopPromotion')}</span>
+        <button type="button" className="lin-shop-promotion-contact" data-copy-status={copyStatus}
+          title={`${copyLabel} · ${group}`} onClick={() => void copyGroup()}>
+          <span>{group}</span>
+          {copyStatus === 'copied' ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+          <span className="lin-shop-copy-status" aria-live="polite">{copyLabel}</span>
+        </button>
       </span>
       <a className="lin-shop-promotion-arrow" href={shopUrl} target="_blank" rel="noopener noreferrer" onClick={openShop}
         title={`${t('settings.general.shopCouponDetails')}\n${group}\n${shopUrl}`}

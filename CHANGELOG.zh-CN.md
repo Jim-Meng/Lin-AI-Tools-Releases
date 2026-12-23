@@ -1,5 +1,11 @@
 # Lin AI Tools 更新记录
 
+## [1.0.16] - 2026-12-23
+
+- 优化 Antigravity Google 授权，支持官方 agy CLI 登录、授权码确认、自动续期、配额刷新和账号切换。
+- 修复 API 供应商与 Google 账号之间切换时的配置恢复及桌面端重启问题。
+- 修复 Windows 后台授权进程、Antigravity 分页布局及 macOS 通用 DMG 卸载重试。
+
 ## [1.0.14] - 2026-12-21
 
 - 公开 Lin AI Tools 源码，启用 Windows x64 安装包和 macOS 通用 DMG 的自动构建、签名及发布，延续已有在线更新渠道。

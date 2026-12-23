@@ -30,12 +30,15 @@ pub(crate) mod antigravity_background;
 pub(crate) mod antigravity_background_quota_refresh;
 pub(crate) mod login_quota_refresh;
 pub(crate) mod antigravity_cli_install;
+mod antigravity_cli_error;
 mod antigravity_cli_quota;
+pub(crate) use antigravity_cli_quota::parse_cli_version as parse_antigravity_version;
 pub(crate) mod antigravity_composer_status;
 mod antigravity_tier;
+pub(crate) mod antigravity_unified_oauth;
+mod antigravity_login_files;
 pub mod antigravity_credential;
 pub mod antigravity_ssh;
-#[cfg(windows)]
 pub(crate) mod antigravity_standalone_acp;
 pub mod antigravity_legacy_instance;
 #[cfg(target_os = "windows")]
@@ -46,6 +49,7 @@ pub(crate) mod antigravity_providers;
 pub mod antigravity_proxy;
 pub(crate) mod platform_account_proxy;
 pub(crate) mod antigravity_shared_switch;
+pub(crate) mod antigravity_switch_diagnostics;
 pub mod antigravity_switch_history;
 pub mod antigravity_token_usage;
 pub(crate) mod account_usage_attribution;
@@ -290,7 +294,6 @@ pub mod vscode_inject;
 pub mod vscode_paths;
 pub mod wakeup;
 pub mod wakeup_failure_alerts;
-pub mod wakeup_gateway;
 pub mod wakeup_history;
 pub(crate) mod wakeup_history_store;
 #[path = "../../../crates/cockpit-core/src/modules/local_history_store.rs"]

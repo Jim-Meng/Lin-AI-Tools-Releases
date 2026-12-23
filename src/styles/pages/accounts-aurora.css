@@ -1,5 +1,5 @@
 /* Overview cards share the background art on the application root. */
-.linaitools-shell .codex-accounts-page .pagination-container {
+.linaitools-shell :is(.codex-accounts-page, .antigravity-overview) .pagination-container {
   padding: 10px 14px; margin: 0; background: var(--bg-card); border: 1px solid var(--border);
   border-radius: 15px; box-shadow: var(--shadow-sm);
 }
