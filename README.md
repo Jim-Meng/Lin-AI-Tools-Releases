@@ -4,7 +4,7 @@
 
 Lin AI Tools 用于管理 Codex 账号、用量、本地 API 服务以及 Antigravity 账号和模型供应商。浅色和深色主题都采用雾蓝与淡紫图标。可在设置中关闭商城入口。项目沿用原有许可，详见 [署名与来源](NOTICE.md) 和 [许可](LICENSE.md)。
 
-[下载 Windows 和 macOS 安装包](https://github.com/Jim-Meng/Lin-AI-Tools-Releases/releases/latest) · [自动构建进度](https://github.com/Jim-Meng/Lin-AI-Tools-Releases/actions)
+[下载 Windows 和 macOS 安装包](https://github.com/LinXiAI-CN/Lin-AI-Tools-Releases/releases/latest) · [自动构建进度](https://github.com/LinXiAI-CN/Lin-AI-Tools-Releases/actions)
 
 ![Lin AI Tools 浅色界面](docs/install/lin-ai-light.png)
 
@@ -14,7 +14,7 @@ Lin AI Tools 用于管理 Codex 账号、用量、本地 API 服务以及 Antigr
 
 Lin AI Tools 使用独立的应用标识、命令行和数据目录。正式版默认使用用户主目录下的 .lin_ai_tools 文件夹。旧版账号不会自动迁移，已有文件不会被删除。命令行程序为 linaitools-cli。
 
-本版默认使用随附的模型目录、价格、配置和公告，官方更新使用本仓库的 [更新清单](https://github.com/Jim-Meng/Lin-AI-Tools-Releases/releases/latest/download/latest.json)。自行分发版本时请配置自己的签名公钥和 HTTPS 更新地址。可在编译时分别指定 LINAITOOLS_ANNOUNCEMENT_URL、LINAITOOLS_REMOTE_CONFIG_URL、LINAITOOLS_PROJECT_MODELS_URL 和 LINAITOOLS_PRICES_URL。
+本版默认使用随附的模型目录、价格、配置和公告，官方更新使用本仓库的 [更新清单](https://github.com/LinXiAI-CN/Lin-AI-Tools-Releases/releases/latest/download/latest.json)。自行分发版本时请配置自己的签名公钥和 HTTPS 更新地址。可在编译时分别指定 LINAITOOLS_ANNOUNCEMENT_URL、LINAITOOLS_REMOTE_CONFIG_URL、LINAITOOLS_PROJECT_MODELS_URL 和 LINAITOOLS_PRICES_URL。
 
 部分中转站使用专有的额度查询路径。构建时可设置 `LINAITOOLS_RELAY_PROFILE_NAMESPACE`，仅替换 `/api/{namespace}/token-profile` 中的单个路径段，默认值为 `lin-ai-tools`。它只接受英文字母、数字、连字符和下划线。请求使用该账号设置的服务地址，不跟随重定向。旧版专有备份、深链接及远程对端协议可能不兼容。
 

@@ -5,7 +5,7 @@ const crypto = require('node:crypto');
 const { execFileSync, spawnSync } = require('node:child_process');
 
 const upstream = 'jinpengaaaaa-ctrl/bigTools';
-const repository = 'Jim-Meng/Lin-AI-Tools-Releases';
+const repository = process.env.GITHUB_REPOSITORY || 'LinXiAI-CN/Lin-AI-Tools-Releases';
 const stateFile = '.github/upstream-sync.json';
 const versionPattern = /^v(\d+)\.(\d+)\.(\d+)$/;
 const shaPattern = /^[a-f0-9]{40}$/;

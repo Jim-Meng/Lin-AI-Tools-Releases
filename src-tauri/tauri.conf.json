@@ -102,7 +102,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVGRDFDRTkzMUEzQTVENTEKUldSUlhUb2FrODdSWDl5ZFJTeHhHc0F1dmJFTkFIUUpvc3p5ZHVGSERkQzdWRTBDNFAvUzllYVEK",
       "endpoints": [
-        "https://github.com/Jim-Meng/Lin-AI-Tools-Releases/releases/latest/download/latest.json"
+        "https://github.com/LinXiAI-CN/Lin-AI-Tools-Releases/releases/latest/download/latest.json"
       ]
     }
   }

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    if: github.repository == 'Jim-Meng/Lin-AI-Tools-Releases' && github.ref == 'refs/heads/main'
+    if: github.repository_id == '1503583860' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -97,6 +97,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UPSTREAM_TAG: ${{ needs.check.outputs.tag }}
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
         shell: bash
         run: |
           set -euo pipefail
@@ -113,7 +114,7 @@ jobs:
             exit 0
           fi
           {
-            echo '@Jim-Meng 检测到需要处理的上游变更或构建问题。'
+            echo "@$REPOSITORY_OWNER 检测到需要处理的上游变更或构建问题。"
             echo
             if [[ -f "$plan" ]]; then
               jq -r '"- 原项目版本：" + .tag, "- 上游差异：" + .compare, "- 原因：" + (.reason // "自动测试或发布步骤未成功"), "- 改动文件数：" + ((.changedFiles // 0)|tostring), "", "需检查的文件（最多 20 个）：", ((.review // [])[0:20][] | "- `" + (gsub("[\r\n`@]"; "_")) + "`")' "$plan"

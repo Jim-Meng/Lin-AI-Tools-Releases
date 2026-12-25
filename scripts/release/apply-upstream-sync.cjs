@@ -5,7 +5,7 @@ const crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const { setTimeout: sleep } = require('node:timers/promises');
 
-const repo = 'Jim-Meng/Lin-AI-Tools-Releases';
+const repo = process.env.GITHUB_REPOSITORY;
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
 const validVersion = /^v\d+\.\d+\.\d+$/;
 
@@ -25,7 +25,8 @@ async function dispatch(tag) {
 }
 
 async function main() {
-  assert.equal(process.env.GITHUB_REPOSITORY, repo);
+  assert.equal(process.env.GITHUB_REPOSITORY_ID, '1503583860');
+  assert.match(repo, /^[a-z0-9-]+\/[a-z0-9_.-]+$/i);
   const directory = process.argv[2];
   const plan = JSON.parse(fs.readFileSync(path.join(directory, 'plan.json'), 'utf8'));
   assert(['ready', 'record', 'dispatch'].includes(plan.status));
