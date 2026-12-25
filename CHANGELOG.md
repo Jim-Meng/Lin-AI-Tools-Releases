@@ -1,5 +1,9 @@
 # Lin AI Tools changelog
 
+## [1.0.17] - 2026-12-25
+
+- Switch the Windows and macOS updater to the `LinXiAI-CN` GitHub address while retaining signature compatibility with existing installations.
+
 ## [1.0.16] - 2026-12-23
 
 - Improve Antigravity Google authorization using the official agy CLI, code confirmation, token renewal, quota refresh and account switching.

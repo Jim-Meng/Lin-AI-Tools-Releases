@@ -1008,7 +1008,7 @@ dependencies = [
 
 [[package]]
 name = "lin-ai-tools"
-version = "1.0.16"
+version = "1.0.17"
 dependencies = [
  "aes",
  "aes-gcm",
