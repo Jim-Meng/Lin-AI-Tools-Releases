@@ -1,6 +1,9 @@
 <p align="center"><img src="public/lin-ai.svg" width="88" alt="Lin AI Tools"></p>
 
 # Lin AI Tools
+📌 资源传送门：wzyp.cn/shop/linxi
+🐧 交流互助基地：547602750
+🎁 遇到不会操作的也可以在里面随时提问～
 
 Lin AI Tools 用于管理 Codex 账号、用量、本地 API 服务以及 Antigravity 账号和模型供应商。浅色和深色主题都采用雾蓝与淡紫图标。可在设置中关闭商城入口。项目沿用原有许可，详见 [署名与来源](NOTICE.md) 和 [许可](LICENSE.md)。
 
