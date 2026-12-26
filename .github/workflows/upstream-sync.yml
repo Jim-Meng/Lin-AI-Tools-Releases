@@ -43,6 +43,7 @@ jobs:
       - name: Validate candidate
         if: steps.plan.outputs.status == 'ready'
         run: |
+          node scripts/release/verify_shop_promotion.cjs
           npm run typecheck
           npm test
           npm run test:release

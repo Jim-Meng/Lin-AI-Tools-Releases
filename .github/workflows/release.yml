@@ -69,6 +69,9 @@ jobs:
         with:
           node-version: 22
 
+      - name: Verify official shop promotion
+        run: node scripts/release/verify_shop_promotion.cjs
+
       - name: Check publisher Google desktop registration
         env:
           LINAITOOLS_PUBLIC_GOOGLE_DESKTOP_ID: ${{ secrets.LINAITOOLS_PUBLIC_GOOGLE_DESKTOP_ID }}

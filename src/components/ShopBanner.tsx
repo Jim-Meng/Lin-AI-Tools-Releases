@@ -3,11 +3,9 @@ import { ArrowUpRight, Check, Copy, Gift, ShoppingBag, Sparkles } from 'lucide-r
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { writeText } from '@tauri-apps/plugin-clipboard-manager';
 import { useTranslation } from 'react-i18next';
+import { shopUrl, shopGroupNumber } from './shopPromotion.json';
 
 export const ShopVisibility = createContext(false);
-
-const shopUrl = 'https://wzyp.cn/shop/linxi';
-const shopGroupNumber = '547602750';
 
 function openShop(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault();

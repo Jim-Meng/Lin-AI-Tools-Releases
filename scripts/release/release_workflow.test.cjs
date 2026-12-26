@@ -93,6 +93,20 @@ test("release remains draft until all assets, manifests, and checksums are ready
   assert.match(publish, /gh release edit "\$\{TAG\}" --draft=false --prerelease=false --latest/);
 });
 
+test("the release gate checks both shop values before creating a draft", () => {
+  const { verifyShopPromotion } = require('./verify_shop_promotion.cjs');
+  const promotion = require('../../src/components/shopPromotion.json');
+  assert.doesNotThrow(() => verifyShopPromotion(promotion));
+  assert.throws(() => verifyShopPromotion({ ...promotion, shopUrl: 'https://example.invalid/store' }), /Shop URL/);
+  assert.throws(() => verifyShopPromotion({ ...promotion, shopGroupNumber: '123456789' }), /QQ group number/);
+  assert.throws(() => verifyShopPromotion({ shopUrl: promotion.shopUrl }), /QQ group number/);
+
+  const prepare = jobBody('prepare-release', 'prepare-frontend');
+  const gate = prepare.indexOf('run: node scripts/release/verify_shop_promotion.cjs');
+  assert.ok(gate >= 0 && gate < prepare.indexOf('gh release create'));
+  assert.doesNotMatch(prepare.slice(gate, prepare.indexOf('gh release create')), /continue-on-error:\s*true/);
+});
+
 test("public updater verification runs only after publication", () => {
   const publish = jobBody("publish-release", "validate-release-artifacts");
 
